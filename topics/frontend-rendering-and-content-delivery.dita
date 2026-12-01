@@ -36,34 +36,34 @@
         Web applications can use different rendering
         approaches depending on their architecture.
       </p>
+    </section>
 
-      <section id="client_side_rendering">
-        <title>Client-Side Rendering</title>
-        <p>
-          Client-side rendering uses JavaScript executed
-          in the browser to generate and update page
-          content.
-        </p>
-        <p>
-          The browser loads the application resources,
-          executes JavaScript and retrieves the data
-          required to display the page.
-        </p>
-      </section>
+    <section id="client_side_rendering">
+      <title>Client-Side Rendering</title>
+      <p>
+        Client-side rendering uses JavaScript executed
+        in the browser to generate and update page
+        content.
+      </p>
+      <p>
+        The browser loads the application resources,
+        executes JavaScript and retrieves the data
+        required to display the page.
+      </p>
+    </section>
 
-      <section id="server_side_rendering">
-        <title>Server-Side Rendering</title>
-        <p>
-          Server-side rendering generates HTML on the
-          server before sending the response to the
-          browser.
-        </p>
-        <p>
-          This approach can provide meaningful page
-          content before the client-side application
-          completes its initial execution.
-        </p>
-      </section>
+    <section id="server_side_rendering">
+      <title>Server-Side Rendering</title>
+      <p>
+        Server-side rendering generates HTML on the
+        server before sending the response to the
+        browser.
+      </p>
+      <p>
+        This approach can provide meaningful page
+        content before the client-side application
+        completes its initial execution.
+      </p>
     </section>
 
     <section id="api_communication">
