@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
 <map id="website_migration_case_study">
@@ -7,6 +8,7 @@
   <topicref href="../topics/application-performance-investigation.dita"/>
   <topicref href="../topics/database-investigation.dita"/>
   <topicref href="../topics/cms-publishing-and-cache.dita"/>
+  <topicref href="../topics/frontend-rendering-and-content-delivery.dita"/>
   <topicref href="../topics/investigation-procedure.dita"/>
   <topicref href="../topics/root-cause-and-resolution.dita"/>
 </map>
