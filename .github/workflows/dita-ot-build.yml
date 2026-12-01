@@ -1,0 +1,30 @@
+name: DITA-OT Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-dita:
+    name: Build DITA Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build HTML5 using DITA-OT
+        uses: dita-ot/dita-ot-action@master
+        with:
+          dita-ot-version: 4.4.2
+          input: maps/project.ditamap
+          transtype: html5
+          output-path: out
+
+      - name: Upload generated HTML output
+        uses: actions/upload-artifact@v4
+        with:
+          name: dita-html-output
+          path: out/
