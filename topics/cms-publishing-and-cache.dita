@@ -1,44 +1,217 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
-<concept id="cms_publishing_and_cache">
-  <title>CMS Publishing and Cache Invalidation</title>
-  <shortdesc>Describes the publishing path and the checks needed when updated blogs or images do not appear promptly.</shortdesc>
+
+<concept id="cms_publishing_cache">
+
+  <title>CMS Publishing Workflows and Cache Invalidation</title>
+
+  <shortdesc>
+    Explains content publishing workflows, application
+    caching and cache invalidation mechanisms that
+    influence how quickly updated content appears
+    on a website.
+  </shortdesc>
+
   <conbody>
-    <section id="publishing_flow">
-      <title>Typical content publishing flow</title>
-      <p>In a CMS-backed website, publishing content commonly involves saving the content record, storing or referencing media, making the content available through an API or application service, and refreshing any cached page or data used by the frontend.</p>
-      <p>The exact sequence depends on the CMS, application architecture and hosting configuration. It must be confirmed for the implementation being investigated.</p>
+
+    <section id="introduction">
+      <title>Introduction</title>
+      <p>
+        Content management systems allow administrators
+        to create, edit and publish website content
+        without directly modifying application code.
+      </p>
+      <p>
+        However, publishing content in a CMS does not
+        always mean that the updated information will
+        immediately appear on the public website.
+        Caching mechanisms may retain previously
+        generated content until the relevant cache
+        entries are refreshed or invalidated.
+      </p>
     </section>
-    <section id="cache_layers">
-      <title>Potential cache layers</title>
+
+    <section id="publishing_workflow">
+      <title>Understanding the Content Publishing Workflow</title>
+      <p>
+        A typical CMS publishing workflow involves
+        several operations:
+      </p>
+      <ol>
+        <li>An administrator creates or updates content.</li>
+        <li>The CMS validates and saves the content.</li>
+        <li>The database stores the content information.</li>
+        <li>The application makes published content
+          available through an API or data retrieval layer.</li>
+        <li>The frontend retrieves the updated content.</li>
+        <li>The website displays the published information.</li>
+      </ol>
+      <p>
+        If the frontend relies on cached data, an
+        additional cache refresh or invalidation
+        operation may be required before updated
+        content becomes visible.
+      </p>
+    </section>
+
+    <section id="caching">
+      <title>Understanding Application Caching</title>
+      <p>
+        Caching temporarily stores previously retrieved
+        or generated information to reduce repeated
+        processing and improve response times.
+      </p>
+      <p>
+        A website may use several caching layers,
+        including:
+      </p>
       <ul>
-        <li>Browser cache.</li>
-        <li>Frontend application or server-side data cache.</li>
-        <li>Rendered page or route cache.</li>
-        <li>Backend application cache.</li>
-        <li>Reverse proxy or CDN cache.</li>
-        <li>Image transformation or optimisation cache.</li>
+        <li>Browser caching.</li>
+        <li>Backend application caching.</li>
+        <li>API response caching.</li>
+        <li>Rendered page caching.</li>
+        <li>Content delivery network caching.</li>
+        <li>Image optimisation and delivery caching.</li>
       </ul>
-      <p>Clearing one cache does not necessarily clear the others. The team should identify which cache is being cleared and verify whether the affected response is still served from another layer.</p>
+      <p>
+        Each caching layer may have its own expiration
+        rules and invalidation mechanisms.
+      </p>
     </section>
-    <section id="publishing_checks">
-      <title>Publishing checks</title>
+
+    <section id="cache_invalidation">
+      <title>Cache Invalidation</title>
+      <p>
+        Cache invalidation is the process of removing
+        or refreshing outdated cached information
+        after the original content has been modified.
+      </p>
+      <p>
+        For example, when an administrator publishes
+        a new blog post, the application may need to
+        invalidate the cached blog listing so that
+        the updated content can be retrieved.
+      </p>
+      <p>
+        If the invalidation process does not execute
+        correctly, visitors may continue receiving
+        previously cached information.
+      </p>
+    </section>
+
+    <section id="publishing_delay">
+      <title>Causes of Delayed Content Publishing</title>
+      <p>
+        Delayed content visibility can occur when
+        the publishing process and the frontend
+        cache-refresh process are not properly
+        coordinated.
+      </p>
+      <p>Potential causes include:</p>
       <ul>
-        <li>Confirm that the content record is saved and has the expected publication status.</li>
-        <li>Confirm that the public content API returns the new record.</li>
-        <li>Check whether the blog listing and individual blog page use different queries or cache policies.</li>
-        <li>Verify whether a publishing event triggers the intended cache invalidation.</li>
-        <li>Inspect response headers and CDN cache status where available.</li>
+        <li>Incorrect cache expiration settings.</li>
+        <li>Missing cache invalidation events.</li>
+        <li>Failed publishing hooks.</li>
+        <li>Stale API responses.</li>
+        <li>CDN caching of outdated content.</li>
+        <li>Delayed background processing.</li>
+        <li>Incorrect content retrieval or publication filters.</li>
       </ul>
     </section>
-    <section id="image_checks">
-      <title>Image visibility checks</title>
-      <p>Opening an image URL independently confirms that the URL is reachable at that time. It does not prove that the blog page has received the updated image reference or that the page is requesting the same URL.</p>
-      <p>Compare the image URL stored in the CMS, the URL returned by the content API, the URL present in the rendered page and the actual image request in the browser's network log.</p>
+
+    <section id="image_delivery">
+      <title>Image Delivery and Content Visibility</title>
+      <p>
+        Images uploaded through a CMS may be stored
+        separately from the content records that
+        reference them.
+      </p>
+      <p>
+        An image URL may be accessible independently
+        while the website continues displaying an
+        older page or outdated image reference.
+      </p>
+      <p>
+        Developers should compare the image reference
+        stored in the CMS, the URL returned by the
+        content API, the URL used by the rendered page
+        and the actual image request.
+      </p>
+      <p>
+        Image optimisation and CDN caching should
+        also be examined when the correct image
+        reference is present but the image fails
+        to appear.
+      </p>
     </section>
-    <section id="root_cause_caution">
-      <title>Root-cause caution</title>
-      <note>A delay of approximately 30 minutes may be consistent with a time-based cache policy, but it does not prove that such a policy is configured. Verify cache headers, application configuration, invalidation events and delivery logs before drawing a conclusion.</note>
+
+    <section id="investigation">
+      <title>Cache and Publishing Investigation</title>
+      <p>
+        Developers should trace the publishing process
+        from the moment content is saved until it
+        becomes visible on the website.
+      </p>
+      <p>The investigation should include:</p>
+      <ul>
+        <li>Verifying successful content publication.</li>
+        <li>Checking API responses after publishing.</li>
+        <li>Reviewing cache expiration policies.</li>
+        <li>Inspecting cache invalidation events.</li>
+        <li>Checking CDN response headers.</li>
+        <li>Comparing cached and uncached responses.</li>
+        <li>Reviewing image delivery requests.</li>
+      </ul>
     </section>
+
+    <section id="corrective_measures">
+      <title>Potential Corrective Measures</title>
+      <p>
+        Corrective actions should depend on the
+        identified source of stale content.
+      </p>
+      <ul>
+        <li>Implement reliable cache invalidation
+          after successful content publication.</li>
+        <li>Configure appropriate cache expiration policies.</li>
+        <li>Ensure that blog listings and individual
+          pages refresh their relevant content.</li>
+        <li>Review CDN cache purge mechanisms.</li>
+        <li>Verify image URL and media reference updates.</li>
+        <li>Monitor failed cache-refresh operations.</li>
+      </ul>
+    </section>
+
+    <section id="expected_outcome">
+      <title>Expected Outcome</title>
+      <p>
+        A successful investigation should establish
+        why published content is not immediately
+        reflected on the website.
+      </p>
+      <p>
+        The publishing workflow should provide
+        predictable content visibility, reliable
+        cache invalidation and consistent image
+        delivery.
+      </p>
+    </section>
+
+    <section id="investigation_status">
+      <title>Investigation Status</title>
+      <p>
+        This topic establishes the investigation
+        framework for CMS publishing and cache
+        management.
+      </p>
+      <p>
+        No specific cache invalidation failure
+        has been confirmed in the reported incident.
+        Root causes and implemented solutions
+        will be documented after verification.
+      </p>
+    </section>
+
   </conbody>
 </concept>
