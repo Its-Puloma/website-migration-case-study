@@ -1,32 +1,188 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+
 <concept id="database_investigation">
+
   <title>Database Connection Management and Query Performance</title>
-  <shortdesc>Introduces database connection and query issues that can affect application and CMS responsiveness.</shortdesc>
+
+  <shortdesc>
+    Explains database connection management, connection pool
+    exhaustion and query performance issues that can affect
+    web application responsiveness.
+  </shortdesc>
+
   <conbody>
-    <section id="connections">
-      <title>Database connections</title>
-      <p>Backend applications use database connections to read and write application data. Connection limits, connection reuse, connection lifetime and timeout settings affect how requests access the database.</p>
-      <p>If requests cannot obtain a connection promptly, database-dependent operations may become slow or fail. The investigation should establish whether connection waits or connection errors occur during the reported slowdown.</p>
+
+    <section id="introduction">
+      <title>Introduction</title>
+      <p>
+        A web application depends on its database to retrieve,
+        store and update information. Every database-dependent
+        operation requires communication between the application
+        and the database server.
+      </p>
+      <p>
+        Inefficient database connection management and poorly
+        optimised queries can increase response times, slow down
+        content management operations and affect overall
+        application performance.
+      </p>
     </section>
-    <section id="query_performance">
-      <title>Query performance</title>
-      <p>Queries that scan large datasets, lack suitable indexes or retrieve more data than required can increase database workload. CMS collection listings and blog queries should be reviewed using query logs and execution plans where available.</p>
+
+    <section id="database_connections">
+      <title>Understanding Database Connections</title>
+      <p>
+        A database connection establishes communication between
+        an application and a database server. The application
+        uses this connection to execute queries and perform
+        database operations.
+      </p>
+      <p>
+        Creating new connections for every operation can
+        introduce unnecessary overhead. Applications commonly
+        use connection reuse or connection pooling to manage
+        database connections efficiently.
+      </p>
     </section>
-    <section id="evidence">
-      <title>Evidence to collect</title>
+
+    <section id="connection_pooling">
+      <title>Understanding Connection Pooling</title>
+      <p>
+        A connection pool maintains a collection of reusable
+        database connections. Instead of creating a new
+        connection for every request, the application can
+        acquire an available connection, execute a query
+        and return the connection to the pool.
+      </p>
+      <p>
+        Connection pooling helps reduce connection
+        establishment overhead and provides better control
+        over concurrent database operations.
+      </p>
+    </section>
+
+    <section id="pool_exhaustion">
+      <title>Database Connection Pool Exhaustion</title>
+      <p>
+        Connection pool exhaustion occurs when all available
+        connections are occupied and new requests cannot
+        obtain a connection immediately.
+      </p>
+      <p>
+        This situation may occur when database operations
+        take too long, connections are not released properly
+        or application concurrency exceeds the available
+        connection capacity.
+      </p>
+
+      <p>Potential symptoms include:</p>
       <ul>
-        <li>Active, idle and waiting database connections.</li>
-        <li>Connection acquisition and timeout errors.</li>
-        <li>Slow query logs and query execution plans.</li>
-        <li>Database CPU, memory and storage utilisation.</li>
-        <li>Query volume during CMS administration and public website visits.</li>
+        <li>Database connection timeout errors.</li>
+        <li>Slow API responses.</li>
+        <li>Requests waiting for available connections.</li>
+        <li>Delayed CMS operations.</li>
+        <li>Pages failing to retrieve database-dependent content.</li>
       </ul>
     </section>
-    <section id="corrective_options">
-      <title>Potential corrective options</title>
-      <p>Depending on the evidence, corrective work may include query optimisation, appropriate indexing, pagination, reducing unnecessary database calls, correcting connection lifecycle management or adjusting connection limits based on measured capacity.</p>
-      <note>Increasing the connection limit without understanding the database's capacity and the source of connection usage may move the bottleneck rather than resolve it.</note>
+
+    <section id="query_optimisation">
+      <title>Database Query Performance</title>
+      <p>
+        Database query performance directly influences
+        application response times. Queries that retrieve
+        excessive data, scan large datasets or lack suitable
+        indexes can increase database processing time.
+      </p>
+      <p>
+        For example, a blog listing page may retrieve multiple
+        records, publication details, categories and media
+        references. Inefficient query execution can increase
+        the time required to generate the page.
+      </p>
+
+      <p>Common performance considerations include:</p>
+      <ul>
+        <li>Missing or unsuitable database indexes.</li>
+        <li>Unnecessary database queries.</li>
+        <li>Excessive data retrieval.</li>
+        <li>Inefficient filtering and sorting.</li>
+        <li>Repeated queries for related records.</li>
+        <li>Missing pagination for large collections.</li>
+      </ul>
     </section>
+
+    <section id="investigation">
+      <title>Database Performance Investigation</title>
+      <p>
+        Developers should examine database behaviour during
+        normal application usage and periods of degraded
+        performance.
+      </p>
+
+      <p>The investigation should include:</p>
+      <ul>
+        <li>Monitoring active and idle database connections.</li>
+        <li>Reviewing connection acquisition times.</li>
+        <li>Identifying connection timeout errors.</li>
+        <li>Examining slow query logs.</li>
+        <li>Reviewing query execution plans.</li>
+        <li>Monitoring database CPU and memory utilisation.</li>
+        <li>Evaluating query volume during CMS operations.</li>
+      </ul>
+    </section>
+
+    <section id="corrective_measures">
+      <title>Potential Corrective Measures</title>
+      <p>
+        Corrective measures should be selected according to
+        the findings of the investigation.
+      </p>
+      <ul>
+        <li>Implement appropriate connection reuse.</li>
+        <li>Configure connection pool limits based on capacity.</li>
+        <li>Optimise frequently executed database queries.</li>
+        <li>Create appropriate indexes.</li>
+        <li>Introduce pagination for large datasets.</li>
+        <li>Reduce unnecessary database operations.</li>
+        <li>Review query and connection timeout settings.</li>
+      </ul>
+      <note>
+        Increasing database connection limits without
+        understanding the underlying workload may introduce
+        additional resource pressure. Connection settings
+        should be adjusted using measured performance data.
+      </note>
+    </section>
+
+    <section id="expected_outcome">
+      <title>Expected Outcome</title>
+      <p>
+        A successful investigation should identify whether
+        database connection management or query execution
+        contributes to application performance degradation.
+      </p>
+      <p>
+        Findings should be supported by connection metrics,
+        query execution data, application logs and
+        performance comparisons.
+      </p>
+    </section>
+
+    <section id="investigation_status">
+      <title>Investigation Status</title>
+      <p>
+        This topic establishes the database investigation
+        methodology. No specific database connection
+        failure or query bottleneck has been confirmed
+        in the reported incident.
+      </p>
+      <p>
+        Confirmed findings and implemented corrective
+        measures will be documented after technical
+        verification.
+      </p>
+    </section>
+
   </conbody>
 </concept>
