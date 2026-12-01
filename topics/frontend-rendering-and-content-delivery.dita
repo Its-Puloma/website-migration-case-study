@@ -1,0 +1,222 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+
+<concept id="frontend_rendering">
+
+  <title>Frontend Rendering and Content Delivery</title>
+
+  <shortdesc>
+    Explains frontend rendering, API communication,
+    JavaScript execution and content delivery mechanisms
+    that influence website loading and responsiveness.
+  </shortdesc>
+
+  <conbody>
+
+    <section id="introduction">
+      <title>Introduction</title>
+      <p>
+        Frontend rendering is the process of converting
+        application code and retrieved data into the
+        visual content displayed in a web browser.
+      </p>
+      <p>
+        A modern website relies on communication between
+        the frontend, backend services and content
+        delivery infrastructure to display information.
+        Failures in any of these components can affect
+        page loading and user experience.
+      </p>
+    </section>
+
+    <section id="rendering_methods">
+      <title>Understanding Frontend Rendering</title>
+      <p>
+        Web applications can use different rendering
+        approaches depending on their architecture.
+      </p>
+
+      <section id="client_side_rendering">
+        <title>Client-Side Rendering</title>
+        <p>
+          Client-side rendering uses JavaScript executed
+          in the browser to generate and update page
+          content.
+        </p>
+        <p>
+          The browser loads the application resources,
+          executes JavaScript and retrieves the data
+          required to display the page.
+        </p>
+      </section>
+
+      <section id="server_side_rendering">
+        <title>Server-Side Rendering</title>
+        <p>
+          Server-side rendering generates HTML on the
+          server before sending the response to the
+          browser.
+        </p>
+        <p>
+          This approach can provide meaningful page
+          content before the client-side application
+          completes its initial execution.
+        </p>
+      </section>
+    </section>
+
+    <section id="api_communication">
+      <title>Frontend and Backend Communication</title>
+      <p>
+        Frontend applications commonly retrieve
+        dynamic information through backend APIs.
+      </p>
+      <p>
+        For example, a blog listing may request
+        published articles, categories, publication
+        dates and associated media references.
+      </p>
+      <p>
+        If an API request fails, takes too long or
+        returns outdated information, the frontend
+        may display incomplete content or remain
+        in a loading state.
+      </p>
+    </section>
+
+    <section id="blank_screen">
+      <title>Causes of Blank Screens and Loading Failures</title>
+      <p>
+        A blank screen does not necessarily indicate
+        that the entire server is unavailable.
+        The failure may occur during document delivery,
+        JavaScript execution, API communication
+        or frontend rendering.
+      </p>
+
+      <p>Potential causes include:</p>
+      <ul>
+        <li>JavaScript execution errors.</li>
+        <li>Failed application asset requests.</li>
+        <li>Unavailable backend APIs.</li>
+        <li>Failed frontend initialisation.</li>
+        <li>Hydration errors in server-rendered applications.</li>
+        <li>Requests that remain pending.</li>
+        <li>Incorrect application configuration.</li>
+      </ul>
+    </section>
+
+    <section id="javascript_assets">
+      <title>JavaScript and Static Asset Delivery</title>
+      <p>
+        Frontend applications depend on JavaScript,
+        CSS, fonts and other static assets.
+        These resources must be delivered successfully
+        for the application to function as expected.
+      </p>
+      <p>
+        Missing JavaScript bundles, incorrect asset
+        paths or outdated cached resources can prevent
+        the frontend from initialising correctly.
+      </p>
+      <p>
+        Developers should inspect asset requests,
+        HTTP response codes and browser console errors
+        when investigating rendering failures.
+      </p>
+    </section>
+
+    <section id="image_delivery">
+      <title>Image Delivery and Optimisation</title>
+      <p>
+        Images are important components of website
+        content and are commonly delivered through
+        media storage systems, image optimisation
+        services or content delivery networks.
+      </p>
+      <p>
+        An image may be accessible through its direct
+        URL but fail to appear within a webpage because
+        the page contains an outdated reference,
+        the image request fails or the rendering
+        process does not complete.
+      </p>
+      <p>
+        Developers should inspect the image source,
+        network response, content headers and any
+        image transformation or optimisation errors.
+      </p>
+    </section>
+
+    <section id="frontend_investigation">
+      <title>Frontend Performance Investigation</title>
+      <p>
+        Developers should compare browser behaviour
+        during normal operation and when the website
+        becomes unresponsive.
+      </p>
+
+      <p>The investigation should include:</p>
+      <ul>
+        <li>Inspecting the browser Network panel.</li>
+        <li>Reviewing JavaScript console errors.</li>
+        <li>Checking failed API requests.</li>
+        <li>Identifying pending document requests.</li>
+        <li>Verifying JavaScript and CSS asset availability.</li>
+        <li>Checking image loading and response status.</li>
+        <li>Reviewing frontend rendering and hydration errors.</li>
+      </ul>
+    </section>
+
+    <section id="corrective_measures">
+      <title>Potential Corrective Measures</title>
+      <p>
+        Corrective actions should be based on the
+        identified failure point.
+      </p>
+      <ul>
+        <li>Correct JavaScript execution errors.</li>
+        <li>Optimise API request handling.</li>
+        <li>Improve frontend error handling.</li>
+        <li>Verify static asset deployment.</li>
+        <li>Correct outdated asset references.</li>
+        <li>Review image delivery and optimisation.</li>
+        <li>Implement appropriate loading and error states.</li>
+      </ul>
+    </section>
+
+    <section id="expected_outcome">
+      <title>Expected Outcome</title>
+      <p>
+        A successful investigation should identify
+        whether the failure originates in document
+        delivery, frontend execution, API communication
+        or media delivery.
+      </p>
+      <p>
+        The objective is to achieve consistent page
+        rendering, reliable asset delivery and
+        predictable frontend behaviour.
+      </p>
+    </section>
+
+    <section id="investigation_status">
+      <title>Investigation Status</title>
+      <p>
+        This topic establishes the frontend
+        investigation methodology.
+      </p>
+      <p>
+        No specific frontend rendering or asset
+        delivery failure has been confirmed as
+        the root cause of the reported incident.
+      </p>
+      <p>
+        Verified findings and implemented fixes
+        will be documented after technical testing.
+      </p>
+    </section>
+
+  </conbody>
+</concept>
