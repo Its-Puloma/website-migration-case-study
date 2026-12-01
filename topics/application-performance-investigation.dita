@@ -8,8 +8,6 @@
       <title>Application resource management</title>
       <p>A web application uses resources such as memory, CPU time, database connections, network sockets and background workers to process requests. Inefficient resource use can increase response times and, in severe cases, make an application temporarily unavailable.</p>
     </section>
-    <section id="potential_causes">
-      <title>Potential causes to investigate</title>
       <section id="memory">
         <title>Memory growth and memory leaks</title>
         <p>A memory leak occurs when an application retains objects or resources that are no longer needed. A steadily increasing memory trend during a controlled test may justify further investigation, but memory growth alone does not prove a leak.</p>
@@ -26,7 +24,6 @@
         <title>Background jobs and workers</title>
         <p>Queued jobs can accumulate when workers are unavailable, blocked or slower than the incoming job rate. Review queue depth, job duration, retry counts and failed jobs where a queue system is used.</p>
       </section>
-    </section>
     <section id="diagnostic_evidence">
       <title>Diagnostic evidence to collect</title>
       <ul>
