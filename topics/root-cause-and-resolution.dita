@@ -1,25 +1,178 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
-<concept id="root_cause_and_resolution">
-  <title>Root Cause Analysis and Verified Resolution</title>
-  <shortdesc>Provides a structured place to record confirmed causes, implemented fixes and verification results.</shortdesc>
+
+<concept id="root_cause_resolution">
+
+  <title>Root Cause Analysis and Solution Verification</title>
+
+  <shortdesc>
+    Explains how to identify the underlying causes
+    of application failures, implement corrective
+    measures and verify their effectiveness.
+  </shortdesc>
+
   <conbody>
-    <section id="confirmed_causes">
-      <title>Confirmed root causes</title>
-      <p>Pending investigation. Add only causes supported by diagnostic evidence.</p>
+
+    <section id="introduction">
+      <title>Introduction</title>
+      <p>
+        Root cause analysis is a structured process
+        used to identify the underlying reasons
+        behind application failures or performance
+        degradation.
+      </p>
+      <p>
+        Rather than addressing only visible symptoms,
+        the investigation focuses on identifying
+        the component, configuration or operation
+        responsible for the problem.
+      </p>
     </section>
-    <section id="implemented_fixes">
-      <title>Implemented fixes</title>
-      <p>Pending implementation. Record the change, the component affected and the reason for the change.</p>
+
+    <section id="problem_identification">
+      <title>Problem Identification</title>
+      <p>
+        The investigation begins by documenting
+        the reported symptoms, their frequency
+        and the conditions under which they occur.
+      </p>
+      <p>Important information includes:</p>
+      <ul>
+        <li>Application behaviour during normal operation.</li>
+        <li>Conditions that trigger the failure.</li>
+        <li>Affected pages and application components.</li>
+        <li>Error messages and failed requests.</li>
+        <li>Recent deployments and configuration changes.</li>
+      </ul>
     </section>
-    <section id="verification">
-      <title>Verification results</title>
-      <p>Pending testing. Record the test conditions and measured results before and after each change.</p>
+
+    <section id="evidence_collection">
+      <title>Evidence Collection</title>
+      <p>
+        Technical evidence is required to distinguish
+        between potential causes and confirmed
+        root causes.
+      </p>
+      <p>Relevant evidence may include:</p>
+      <ul>
+        <li>Browser Network and Console logs.</li>
+        <li>Application error logs.</li>
+        <li>Database connection and query metrics.</li>
+        <li>Server resource utilisation.</li>
+        <li>Cache response headers.</li>
+        <li>Deployment history and configuration changes.</li>
+      </ul>
     </section>
-    <section id="lessons">
-      <title>Lessons learned</title>
-      <p>Complete this section after the investigation and verification stages. Include practical recommendations for future migrations, deployments, monitoring and CMS publishing workflows.</p>
+
+    <section id="cause_identification">
+      <title>Identifying the Root Cause</title>
+      <p>
+        Collected evidence should be analysed
+        to determine where the failure originates.
+      </p>
+      <p>
+        Potential failure areas include frontend
+        rendering, backend request processing,
+        database operations, CMS integration,
+        caching and infrastructure configuration.
+      </p>
+      <p>
+        A suspected cause should be reproduced
+        or supported by technical evidence before
+        it is documented as confirmed.
+      </p>
     </section>
-    <note>Do not describe the incident as resolved until the corrective changes have been tested under representative conditions and the original symptoms have been checked again.</note>
+
+    <section id="corrective_actions">
+      <title>Implementing Corrective Actions</title>
+      <p>
+        Corrective actions should address the
+        identified cause rather than only reducing
+        the visible symptoms.
+      </p>
+      <p>Depending on the investigation findings,
+        corrective actions may include:</p>
+      <ul>
+        <li>Optimising application request handling.</li>
+        <li>Correcting database connection management.</li>
+        <li>Improving database query performance.</li>
+        <li>Fixing CMS publishing workflows.</li>
+        <li>Correcting cache invalidation behaviour.</li>
+        <li>Resolving frontend rendering failures.</li>
+        <li>Adjusting infrastructure configuration.</li>
+      </ul>
+    </section>
+
+    <section id="solution_verification">
+      <title>Solution Verification</title>
+      <p>
+        Every corrective action should be tested
+        to establish whether it resolves the
+        original problem.
+      </p>
+      <p>Verification should include:</p>
+      <ul>
+        <li>Repeated website visits and page refreshes.</li>
+        <li>Testing homepage and internal page availability.</li>
+        <li>Monitoring CMS responsiveness.</li>
+        <li>Publishing new content and checking visibility.</li>
+        <li>Verifying image delivery and rendering.</li>
+        <li>Reviewing application and database error logs.</li>
+      </ul>
+    </section>
+
+    <section id="performance_comparison">
+      <title>Performance Comparison</title>
+      <p>
+        Compare application behaviour before and
+        after corrective changes.
+      </p>
+      <p>
+        Relevant measurements include response
+        times, error rates, resource utilisation,
+        database query duration and content
+        publishing delay.
+      </p>
+      <p>
+        Record the test conditions alongside
+        measurements to ensure that comparisons
+        are meaningful.
+      </p>
+    </section>
+
+    <section id="lessons_learned">
+      <title>Lessons Learned</title>
+      <p>
+        The final case study should document
+        lessons identified during the migration,
+        investigation and resolution process.
+      </p>
+      <p>Areas to consider include:</p>
+      <ul>
+        <li>Migration planning and deployment validation.</li>
+        <li>Application resource monitoring.</li>
+        <li>Database performance management.</li>
+        <li>CMS and frontend integration.</li>
+        <li>Cache invalidation strategies.</li>
+        <li>Production monitoring and incident response.</li>
+      </ul>
+    </section>
+
+    <section id="project_status">
+      <title>Investigation and Resolution Status</title>
+      <p>
+        Root causes, corrective actions and
+        performance results must be documented
+        after technical verification.
+      </p>
+      <note>
+        A problem should only be marked as resolved
+        after the original symptoms have been
+        retested and the corrective changes have
+        demonstrated consistent results.
+      </note>
+    </section>
+
   </conbody>
 </concept>
