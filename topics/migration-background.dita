@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="migration_background">
+  <title>Website Migration Background</title>
+  <shortdesc>Describes the website migration context and the scope of this technical case study.</shortdesc>
+  <conbody>
+    <section id="overview">
+      <title>Overview</title>
+      <p>This case study documents a website that was rebuilt from a legacy PHP-based implementation using a different application architecture. The migration was completed across the website rather than in separate phases.</p>
+      <p>Most existing page URLs were retained, but the <codeph>.php</codeph> extension was removed from the end of the URLs.</p>
+      <p>The new website initially worked as expected. Performance and availability problems were reported several days after launch. Additional updates and bug fixes were made during the period in which the problems were observed.</p>
+    </section>
+    <section id="case_study_scope">
+      <title>Case study scope</title>
+      <p>The case study focuses on four reported areas:</p>
+      <ul>
+        <li>Intermittent loading failures affecting the homepage and internal pages.</li>
+        <li>Progressive slowdown of the content management system during prolonged use.</li>
+        <li>Delays before newly published blog posts appear in the website's blog listing.</li>
+        <li>Delays before uploaded images appear on the website, even when their individual URLs can be opened.</li>
+      </ul>
+    </section>
+    <section id="reference_architecture">
+      <title>Reference architecture used in this documentation</title>
+      <p>For this anonymised learning case study, Laravel and React are used as an illustrative alternative architecture. They are not being presented as the verified technologies used by the original website.</p>
+      <ul>
+        <li>Frontend: React</li>
+        <li>Backend: Laravel</li>
+        <li>Database: MySQL</li>
+        <li>Optional caching layer: Redis</li>
+        <li>Documentation format: DITA XML</li>
+      </ul>
+      <note>Keep the reference architecture separate from the incident facts. The original production stack and the actual root cause have not been confirmed in this documentation.</note>
+    </section>
+  </conbody>
+</concept>

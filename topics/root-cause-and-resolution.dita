@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="root_cause_and_resolution">
+  <title>Root Cause Analysis and Verified Resolution</title>
+  <shortdesc>Provides a structured place to record confirmed causes, implemented fixes and verification results.</shortdesc>
+  <conbody>
+    <section id="confirmed_causes">
+      <title>Confirmed root causes</title>
+      <p>Pending investigation. Add only causes supported by diagnostic evidence.</p>
+    </section>
+    <section id="implemented_fixes">
+      <title>Implemented fixes</title>
+      <p>Pending implementation. Record the change, the component affected and the reason for the change.</p>
+    </section>
+    <section id="verification">
+      <title>Verification results</title>
+      <p>Pending testing. Record the test conditions and measured results before and after each change.</p>
+    </section>
+    <section id="lessons">
+      <title>Lessons learned</title>
+      <p>Complete this section after the investigation and verification stages. Include practical recommendations for future migrations, deployments, monitoring and CMS publishing workflows.</p>
+    </section>
+    <note>Do not describe the incident as resolved until the corrective changes have been tested under representative conditions and the original symptoms have been checked again.</note>
+  </conbody>
+</concept>

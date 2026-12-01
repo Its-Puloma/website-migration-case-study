@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="investigation_procedure">
+  <title>Collect Evidence During a Website Loading Failure</title>
+  <shortdesc>Provides a repeatable procedure for collecting browser and server evidence when the website becomes unresponsive.</shortdesc>
+  <taskbody>
+    <context>
+      <p>Use this procedure when the website is working normally and again when the blank screen or indefinite loading problem can be reproduced. Record the date, time, browser, page URL and network location for each test.</p>
+    </context>
+    <steps>
+      <step>
+        <cmd>Open the affected page in a browser and open Developer Tools.</cmd>
+        <info>Use the Network and Console panels. Enable Preserve log in the Network panel before reproducing the issue.</info>
+      </step>
+      <step>
+        <cmd>Load the page several times until the problem occurs.</cmd>
+        <info>Do not clear browser data before collecting the failure evidence.</info>
+      </step>
+      <step>
+        <cmd>Inspect the main document request.</cmd>
+        <info>Record its status code, duration and whether it remains pending. A successful document response with a blank screen requires different investigation from a document request that never completes.</info>
+      </step>
+      <step>
+        <cmd>Inspect failed or delayed API and asset requests.</cmd>
+        <info>Record HTTP status codes, request URLs, response times and any failed JavaScript or image requests. Redact cookies, authorisation headers and other secrets before sharing logs.</info>
+      </step>
+      <step>
+        <cmd>Review the browser Console for errors.</cmd>
+        <info>Record JavaScript exceptions, hydration errors and chunk-loading errors.</info>
+      </step>
+      <step>
+        <cmd>Ask the technical team to correlate the browser timestamps with server and database logs.</cmd>
+        <info>Review application errors, request duration, resource utilisation, database connection waits and upstream proxy errors.</info>
+      </step>
+      <step>
+        <cmd>Save the evidence and compare it with a successful page load.</cmd>
+        <info>Use the comparison to identify which request or application layer behaves differently. Do not declare a root cause until the evidence supports it.</info>
+      </step>
+    </steps>
+    <result>
+      <p>The investigation should produce a timestamped record of the failure, browser network evidence and corresponding server-side observations where available.</p>
+    </result>
+  </taskbody>
+</task>

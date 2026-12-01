@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="website_migration_case_study">
+  <title>Website Migration and Performance Troubleshooting</title>
+  <topicref href="../topics/migration-background.dita"/>
+  <topicref href="../topics/issue-summary.dita"/>
+  <topicref href="../topics/application-performance-investigation.dita"/>
+  <topicref href="../topics/database-investigation.dita"/>
+  <topicref href="../topics/cms-publishing-and-cache.dita"/>
+  <topicref href="../topics/investigation-procedure.dita"/>
+  <topicref href="../topics/root-cause-and-resolution.dita"/>
+</map>

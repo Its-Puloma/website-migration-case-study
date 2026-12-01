@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="cms_publishing_and_cache">
+  <title>CMS Publishing and Cache Invalidation</title>
+  <shortdesc>Describes the publishing path and the checks needed when updated blogs or images do not appear promptly.</shortdesc>
+  <conbody>
+    <section id="publishing_flow">
+      <title>Typical content publishing flow</title>
+      <p>In a CMS-backed website, publishing content commonly involves saving the content record, storing or referencing media, making the content available through an API or application service, and refreshing any cached page or data used by the frontend.</p>
+      <p>The exact sequence depends on the CMS, application architecture and hosting configuration. It must be confirmed for the implementation being investigated.</p>
+    </section>
+    <section id="cache_layers">
+      <title>Potential cache layers</title>
+      <ul>
+        <li>Browser cache.</li>
+        <li>Frontend application or server-side data cache.</li>
+        <li>Rendered page or route cache.</li>
+        <li>Backend application cache.</li>
+        <li>Reverse proxy or CDN cache.</li>
+        <li>Image transformation or optimisation cache.</li>
+      </ul>
+      <p>Clearing one cache does not necessarily clear the others. The team should identify which cache is being cleared and verify whether the affected response is still served from another layer.</p>
+    </section>
+    <section id="publishing_checks">
+      <title>Publishing checks</title>
+      <ul>
+        <li>Confirm that the content record is saved and has the expected publication status.</li>
+        <li>Confirm that the public content API returns the new record.</li>
+        <li>Check whether the blog listing and individual blog page use different queries or cache policies.</li>
+        <li>Verify whether a publishing event triggers the intended cache invalidation.</li>
+        <li>Inspect response headers and CDN cache status where available.</li>
+      </ul>
+    </section>
+    <section id="image_checks">
+      <title>Image visibility checks</title>
+      <p>Opening an image URL independently confirms that the URL is reachable at that time. It does not prove that the blog page has received the updated image reference or that the page is requesting the same URL.</p>
+      <p>Compare the image URL stored in the CMS, the URL returned by the content API, the URL present in the rendered page and the actual image request in the browser's network log.</p>
+    </section>
+    <section id="root_cause_caution">
+      <title>Root-cause caution</title>
+      <note>A delay of approximately 30 minutes may be consistent with a time-based cache policy, but it does not prove that such a policy is configured. Verify cache headers, application configuration, invalidation events and delivery logs before drawing a conclusion.</note>
+    </section>
+  </conbody>
+</concept>

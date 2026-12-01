@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="issue_summary">
+  <title>Reported Issues and Observed Symptoms</title>
+  <shortdesc>Records the symptoms reported during the website's post-migration operation.</shortdesc>
+  <conbody>
+    <section id="website_availability">
+      <title>Intermittent website loading failures</title>
+      <p>The website initially loads normally but can become unresponsive after repeated visits or refreshes. The reported failure appears as a blank white screen or an indefinite loading state.</p>
+      <ul>
+        <li>Both the homepage and internal pages are affected.</li>
+        <li>The issue has been reported by users on different systems, browsers and networks.</li>
+        <li>Opening the website in another browser or private window sometimes works, but this is not reliable.</li>
+        <li>The website does not consistently recover simply by waiting.</li>
+        <li>The frequency is unpredictable.</li>
+      </ul>
+    </section>
+    <section id="cms_slowdown">
+      <title>Content management system slowdown</title>
+      <p>The CMS administration interface can become slower after prolonged use. The reported slowdown affects the admin interface, opening collections and blog entries, and saving or publishing content.</p>
+    </section>
+    <section id="publishing_delay">
+      <title>Delayed blog publishing visibility</title>
+      <p>Newly published blog posts take time to appear in the website's blog listing. The reported delay can exceed 30 minutes. The exact cache layer being cleared during manual cache clearing is not yet known.</p>
+    </section>
+    <section id="image_visibility">
+      <title>Delayed image visibility</title>
+      <p>An uploaded image URL can be opened independently, but the image does not immediately appear on the website. The available observations do not yet establish whether the page is using stale content, an outdated image reference or a separate image-delivery path.</p>
+    </section>
+    <section id="evidence_status">
+      <title>Evidence status</title>
+      <note>The items in this topic are reported observations. They are not proof of a particular memory leak, database bottleneck, caching defect or infrastructure failure. Root causes must be confirmed through logs, monitoring and reproducible tests.</note>
+    </section>
+  </conbody>
+</concept>

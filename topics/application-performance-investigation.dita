@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="application_performance_investigation">
+  <title>Application Performance and Resource Management</title>
+  <shortdesc>Explains potential causes of progressive application slowdown and the evidence needed to investigate them.</shortdesc>
+  <conbody>
+    <section id="resource_management">
+      <title>Application resource management</title>
+      <p>A web application uses resources such as memory, CPU time, database connections, network sockets and background workers to process requests. Inefficient resource use can increase response times and, in severe cases, make an application temporarily unavailable.</p>
+    </section>
+    <section id="potential_causes">
+      <title>Potential causes to investigate</title>
+      <section id="memory">
+        <title>Memory growth and memory leaks</title>
+        <p>A memory leak occurs when an application retains objects or resources that are no longer needed. A steadily increasing memory trend during a controlled test may justify further investigation, but memory growth alone does not prove a leak.</p>
+      </section>
+      <section id="request_backlog">
+        <title>Slow or unfinished requests</title>
+        <p>Requests that take too long, wait on downstream services or fail to terminate can increase concurrency and consume application resources. Review request duration, pending requests, timeouts and error rates.</p>
+      </section>
+      <section id="database_dependency">
+        <title>Database dependency</title>
+        <p>Pages and CMS operations that depend on database queries can slow down when queries are inefficient, connections are unavailable or the database is under pressure. Correlate application response times with database metrics.</p>
+      </section>
+      <section id="background_jobs">
+        <title>Background jobs and workers</title>
+        <p>Queued jobs can accumulate when workers are unavailable, blocked or slower than the incoming job rate. Review queue depth, job duration, retry counts and failed jobs where a queue system is used.</p>
+      </section>
+    </section>
+    <section id="diagnostic_evidence">
+      <title>Diagnostic evidence to collect</title>
+      <ul>
+        <li>CPU and memory utilisation over time.</li>
+        <li>Request counts, response times and pending request counts.</li>
+        <li>Application exceptions and timeout logs.</li>
+        <li>Database connection counts and query durations.</li>
+        <li>Worker status and queue depth, if background processing is used.</li>
+        <li>Restart events and process exit reasons.</li>
+      </ul>
+    </section>
+    <section id="interpretation">
+      <title>Interpreting the results</title>
+      <p>Compare measurements from normal operation with measurements taken while reproducing the slowdown. Look for trends and correlate them with timestamps in application and database logs. Avoid treating a single high measurement as proof of the root cause.</p>
+    </section>
+  </conbody>
+</concept>
