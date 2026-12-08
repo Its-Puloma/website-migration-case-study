@@ -1,1 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN"
+ "concept.dtd">
+
+<concept id="database_architecture">
+
+  <title>Tech Journal Database Architecture</title>
+
+  <shortdesc>
+    Explains how the Tech Journal application uses
+    SQLite and Laravel Eloquent to store and retrieve
+    blog article information.
+  </shortdesc>
+
+  <conbody>
+
+    <section>
+      <title>Overview</title>
+      <p>
+        Tech Journal uses SQLite as its database.
+        Laravel connects to the database and manages
+        blog article records through Eloquent ORM.
+      </p>
+    </section>
+
+    <section>
+      <title>Database Structure</title>
+      <p>
+        The application stores blog articles in a
+        database table named blogs.
+      </p>
+      <p>The table contains the following columns:</p>
+      <ul>
+        <li>id: Identifies each blog article.</li>
+        <li>title: Stores the article title.</li>
+        <li>content: Stores the article content.</li>
+        <li>status: Identifies whether an article is
+        published or saved as a draft.</li>
+        <li>created_at: Records when an article
+        was created.</li>
+        <li>updated_at: Records when an article
+        was last modified.</li>
+      </ul>
+    </section>
+
+    <section>
+      <title>Database Interaction</title>
+      <p>
+        Laravel uses the Blog model to interact
+        with the blogs table. The model uses
+        Eloquent ORM to retrieve database records.
+      </p>
+      <p>
+        The BlogController retrieves published
+        articles and returns them through the
+        API as JSON responses.
+      </p>
+    </section>
+
+  </conbody>
+
+</concept>
 
